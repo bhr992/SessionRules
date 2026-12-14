@@ -15,16 +15,23 @@ public class SessionRules {
     }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
+    
+    private static final int MINiMUM_DURATION = 30;
+    private static final int MAXIMUM_DURATION = 120;
+    
     public void validateDuration(int minutes) {
-    	
-    	    if(minutes<30){
-    	       throw new RuleViolationException("INVALID_DURATION", "Session must be 30 to 120 minutes");
-     	}
-    	    
-    	    if(minutes>120){
-     	       throw new RuleViolationException("INVALID_DURATION", "Session must be 30 to 120 minutes");
-      	}
-    }
+
+        if (minutes<MINiMUM_DURATION){
+        	
+            throw new RuleViolationException("INVALID_DURATION", "The session must be between 30 and 120 minutes");
+          }
+
+        if (minutes>MAXIMUM_DURATION){
+            throw new RuleViolationException("INVALID_DURATION", "The session must be between 30 and 120 minutes");
+       
+         }
+   }
+    
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
