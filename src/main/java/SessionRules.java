@@ -1,13 +1,14 @@
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
-
+import java.time.Duration;
 /**
  * A5 Session Rules. Every method is an empty stub.
  * Do not write code here until a failing test asks for it (red, green, refactor).
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
+private static final Duration MIN_NOTICE = Duration.ofHours(2);
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
@@ -21,7 +22,12 @@ public class SessionRules {
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
     public void checkNotice(LocalDateTime now, LocalDateTime start) {
-        // stub
+
+    Duration notice = Duration.between(now, start);
+   if (notice.compareTo(MIN_NOTICE) < 0) {
+       throw new RuleViolationException("TOO_LATE", "Session must be booked at least 2 hours in advance.");
+   }
+        
     }
 
     /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
