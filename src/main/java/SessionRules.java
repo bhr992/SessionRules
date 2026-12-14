@@ -20,6 +20,10 @@ public class SessionRules {
     	    if(minutes<30){
     	       throw new RuleViolationException("INVALID_DURATION", "Session must be 30 to 120 minutes");
      	}
+    	    
+    	    if(minutes>120){
+     	       throw new RuleViolationException("INVALID_DURATION", "Session must be 30 to 120 minutes");
+      	}
     }
 
     /** BR-04: the start must be at least 2 hours after now. Error: TOO_LATE. */
