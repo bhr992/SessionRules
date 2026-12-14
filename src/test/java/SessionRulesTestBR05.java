@@ -11,4 +11,12 @@ public class SessionRulesTestBR05 {
 	            () -> rules.validateDuration(29));
 	    assertEquals("INVALID_DURATION", error.getCode());
 	}
+	
+	@Test
+	void duration121Minutes_isRejected() {
+	    SessionRules rules = new SessionRules();
+	    RuleViolationException error = assertThrows(RuleViolationException.class,
+	            () -> rules.validateDuration(121));
+	    assertEquals("INVALID_DURATION", error.getCode());
+	}
 }
