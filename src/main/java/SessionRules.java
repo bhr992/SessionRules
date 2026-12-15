@@ -2,6 +2,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.time.Duration;
+
 /**
  * A5 Session Rules. Every method is an empty stub.
  * Do not write code here until a failing test asks for it (red, green, refactor).
@@ -10,13 +11,15 @@ import java.time.Duration;
 public class SessionRules {
 private static final Duration MIN_NOTICE = Duration.ofHours(2);
 
-    /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
-    public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-      if (Duration.between(now, start).toMinutes() < 240) {
-   return true;
-}
-return false;
+  public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
+
+    if (Duration.between(now, start).toMinutes() < 240) {
+        return true;
     }
+
+    return false;
+}
+ 
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     
