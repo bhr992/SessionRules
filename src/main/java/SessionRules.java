@@ -10,13 +10,16 @@ import java.time.Duration;
  */
 public class SessionRules {
 private static final Duration MIN_NOTICE = Duration.ofHours(2);
+private static final int LATE_CANCELLATION_LIMIT_MINUTES = 240;
 
-  public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
 
-    if (Duration.between(now, start).toMinutes() < 240) {
-        return true;
-    }
 
+    /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
+    public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
+    	if (Duration.between(now, start).toMinutes()
+    	        < LATE_CANCELLATION_LIMIT_MINUTES) {
+   return true;
+}
     return false;
 }
  
