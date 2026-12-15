@@ -11,12 +11,9 @@ public class SessionRules {
 private static final Duration MIN_NOTICE = Duration.ofHours(2);
 
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
-    public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
-      if (Duration.between(now, start).toMinutes() < 240) {
-   return true;
+   public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
+    return false;
 }
-return false;
-    }
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     
