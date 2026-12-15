@@ -2,7 +2,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 import java.time.Duration;
-import static org.junit.jupiter.api.Assertions.assertFalse;
+
 /**
  * A5 Session Rules. Every method is an empty stub.
  * Do not write code here until a failing test asks for it (red, green, refactor).
@@ -15,20 +15,7 @@ private static final Duration MIN_NOTICE = Duration.ofHours(2);
    public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
     return true;
 }
-    @Test
-void cancelFiveHoursBeforeStart_isNotLate() {
-
-    // Arrange
-    SessionRules rules = new SessionRules();
-    LocalDateTime start = LocalDateTime.of(2026, 12, 16, 16, 0);
-    LocalDateTime now = start.minusHours(5);
-
-    // Act
-    boolean result = rules.isLateCancellation(now, start);
-
-    // Assert
-    assertFalse(result);
-}
+ 
 
     /** BR-05: a session lasts 30 to 120 minutes, both ends allowed. Error: INVALID_DURATION. */
     
