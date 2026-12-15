@@ -2,7 +2,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
-public class SessionRulesTestBR05 {
+public class SessionRulesBR05Test {
 
 	@Test
 	void duration29Minutes_isRejected() {
