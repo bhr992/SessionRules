@@ -44,11 +44,25 @@ private static final Duration MIN_NOTICE = Duration.ofHours(2);
         
     }
 
-    /** BR-03: booked + new must be 300 minutes or less. Error: WEEKLY_LIMIT_EXCEEDED. */
-    public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
-        // stub
-    }
+    
+    private static final int MAX_WEEKLY_MINUTES = 300;
 
+    /** BR-03: booked + new must be 300 minutes or less. */
+    public void checkWeeklyLimit(int bookedMinutes, int newMinutes) {
+
+        if (bookedMinutes < 0 || newMinutes < 0) {
+            throw new IllegalArgumentException(
+                "Minutes cannot be negative"
+            );
+        }
+
+        if (bookedMinutes + newMinutes > MAX_WEEKLY_MINUTES) {
+            throw new RuleViolationException(
+                "WEEKLY_LIMIT_EXCEEDED",
+                "Weekly limit exceeded"
+            );
+        }
+    }
     /** BR-02: the subject must be in the tutor's verified subjects (case ignored). Error: TUTOR_NOT_VERIFIED. */
     public void checkTutorVerified(Set<String> verifiedSubjects, String subject) {
         // stub
